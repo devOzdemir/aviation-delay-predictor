@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Türkiye DHMİ Tahmin — ADP{% endblock %}
+{% block content %}
+
+<h2>Türkiye DHMİ — Gecikme Tahmini</h2>
+<p class="text-muted">
+  Kalkış + varış + havayolu + tarih seçin. Hava koşulları için
+  "Open-Meteo'dan Çek" kısayolu var; senaryo kurmak için elle de girebilirsiniz.
+</p>
+
+{% if models.live != 'ready' %}
+<div class="alert alert-warning">
+  <strong>Model henüz hazır değil.</strong> Canlı DHMİ verisi birikiyor;
+  Phase E'de eğitim + Production promotion sonrası bu form aktifleşir.
+  Scraper her 4 saatte bir ~12K uçuş kaydı yazıyor.
+</div>
+{% endif %}
+
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+<form method="post" action="{{ url_for('live_predict') }}" id="live-form">
+  <div class="card mb-3">
+    <div class="card-header fw-bold">Uçuş Bilgisi</div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Kalkış Havalimanı</label>
+          <select id="origin-hub" class="form-select" required>
+            {% for a in airports %}<option value="{{ a.iata }}"{% if a.latitude is not none %} data-lat="{{ a.latitude }}" data-lon="{{ a.longitude }}"{% endif %}>{% if a.is_hub %}{{ a.iata }} — {% endif %}{{ a.name }}{% if a.latitude is none %} (koordinat yok){% endif %}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Varış Havalimanı</label>
+          <select id="dest-hub" class="form-select" required>
+            {% for a in airports %}<option value="{{ a.iata }}"{% if a.latitude is not none %} data-lat="{{ a.latitude }}" data-lon="{{ a.longitude }}"{% endif %} {% if loop.index0 == 1 %}selected{% endif %}>{% if a.is_hub %}{{ a.iata }} — {% endif %}{{ a.name }}{% if a.latitude is none %} (koordinat yok){% endif %}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Havayolu</label>
+          <select name="airline_name" class="form-select" required>
+            <option>Turkish Airlines</option>
+            <option>Pegasus Airlines</option>
+            <option>AnadoluJet</option>
+            <option>AJet</option>
+            <option>SunExpress</option>
+          </select>
+        </div>
+
+        <div class="col-md-8">
+          <label class="form-label">Kalkış Tarihi & Saati (UTC)</label>
+          <input type="datetime-local" id="scheduled" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Rota Tipi</label>
+          <select name="route_type" class="form-select" id="route_type">
+            <option value="domestic">İç Hat</option>
+            <option value="international">Dış Hat</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header fw-bold">Hava Koşulları — °C · km/h · mm · metre</div>
+    <div class="card-body">
+      <div class="d-flex flex-column flex-md-row gap-2 align-items-md-center mb-3">
+        <button type="button" id="fetch-weather" class="btn btn-primary">
+          ⬇ Open-Meteo'dan Çek
+        </button>
+        <span class="small text-muted">
+          Seçilen havalimanları + tarih/saat için Open-Meteo forecast verisi
+          çekilir ve aşağıdaki 7 × 2 alan otomatik dolar. Senaryo kurmak için
+          daha sonra elle değiştirebilirsin.
+        </span>
+      </div>
+      <p class="small mb-3" id="weather-status">
+        <span class="text-muted">Henüz çekim yapılmadı — alanlar varsayılan değerlerde.</span>
+      </p>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-header bg-primary-subtle fw-bold">
+              ✈ Kalkış noktası
+            </div>
+            <div class="card-body">
+              <div class="row g-2">
+                <div class="col-6"><label class="form-label small">Sıcaklık °C</label>
+                  <input type="number" step="0.1" name="origin_temperature_c" id="origin_temperature_c" class="form-control" value="18" required></div>
+                <div class="col-6"><label class="form-label small">Rüzgar km/h</label>
+                  <input type="number" step="0.1" name="origin_wind_speed_kmh" id="origin_wind_speed_kmh" class="form-control" value="10" required></div>
+                <div class="col-6"><label class="form-label small">Rüzgar yönü °</label>
+                  <input type="number" name="origin_wind_direction" id="origin_wind_direction" class="form-control" min="0" max="360" value="180" required></div>
+                <div class="col-6"><label class="form-label small">Yağış mm</label>
+                  <input type="number" step="0.01" name="origin_precipitation_mm" id="origin_precipitation_mm" class="form-control" value="0" required></div>
+                <div class="col-6"><label class="form-label small">Bulut %</label>
+                  <input type="number" name="origin_cloud_cover_pct" id="origin_cloud_cover_pct" class="form-control" min="0" max="100" value="25" required></div>
+                <div class="col-6"><label class="form-label small">Görüş m</label>
+                  <input type="number" name="origin_visibility_m" id="origin_visibility_m" class="form-control" min="0" value="15000" required></div>
+                <div class="col-12"><label class="form-label small">Hava kategorisi</label>
+                  <select name="origin_weather_category" id="origin_weather_category" class="form-select">
+                    <option>clear</option><option>cloudy</option><option>rain</option><option>snow</option>
+                    <option>fog</option><option>showers</option><option>thunderstorm</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-header bg-success-subtle fw-bold">
+              🛬 Varış noktası
+            </div>
+            <div class="card-body">
+              <div class="row g-2">
+                <div class="col-6"><label class="form-label small">Sıcaklık °C</label>
+                  <input type="number" step="0.1" name="dest_temperature_c" id="dest_temperature_c" class="form-control" value="22" required></div>
+                <div class="col-6"><label class="form-label small">Rüzgar km/h</label>
+                  <input type="number" step="0.1" name="dest_wind_speed_kmh" id="dest_wind_speed_kmh" class="form-control" value="8" required></div>
+                <div class="col-6"><label class="form-label small">Rüzgar yönü °</label>
+                  <input type="number" name="dest_wind_direction" id="dest_wind_direction" class="form-control" min="0" max="360" value="180" required></div>
+                <div class="col-6"><label class="form-label small">Yağış mm</label>
+                  <input type="number" step="0.01" name="dest_precipitation_mm" id="dest_precipitation_mm" class="form-control" value="0" required></div>
+                <div class="col-6"><label class="form-label small">Bulut %</label>
+                  <input type="number" name="dest_cloud_cover_pct" id="dest_cloud_cover_pct" class="form-control" min="0" max="100" value="10" required></div>
+                <div class="col-6"><label class="form-label small">Görüş m</label>
+                  <input type="number" name="dest_visibility_m" id="dest_visibility_m" class="form-control" min="0" value="20000" required></div>
+                <div class="col-12"><label class="form-label small">Hava kategorisi</label>
+                  <select name="dest_weather_category" id="dest_weather_category" class="form-select">
+                    <option>clear</option><option>cloudy</option><option>rain</option><option>snow</option>
+                    <option>fog</option><option>showers</option><option>thunderstorm</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden — derived on submit from airport dropdown + datetime -->
+  <input type="hidden" name="direction" value="departure">
+  <input type="hidden" name="origin_iata" id="f_origin_iata">
+  <input type="hidden" name="destination_iata" id="f_destination_iata">
+  <input type="hidden" name="departure_hour" id="f_departure_hour">
+  <input type="hidden" name="departure_day_of_week" id="f_departure_day_of_week">
+  <input type="hidden" name="departure_month" id="f_departure_month">
+  <input type="hidden" name="departure_season" id="f_departure_season">
+  <input type="hidden" name="is_weekend" id="f_is_weekend">
+  <input type="hidden" name="is_night_flight" id="f_is_night_flight">
+  <input type="hidden" name="route_key" id="f_route_key">
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary btn-lg" id="submit-btn" {% if models.live!='ready' %}disabled{% endif %}>
+      Tahmin Et
+    </button>
+  </div>
+</form>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='open_meteo.js') }}"></script>
+{% endblock %}

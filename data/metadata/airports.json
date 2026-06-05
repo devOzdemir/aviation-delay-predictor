@@ -1,0 +1,1438 @@
+[
+  {
+    "iata": "IST",
+    "name": "İstanbul Havalimanı",
+    "city": "İstanbul (Avrupa)",
+    "latitude": 41.2608,
+    "longitude": 28.7418,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 57,
+    "dhmi_display_names": [
+      "İSTANBUL",
+      "İST",
+      "İST-İSTANBUL",
+      "İSTANBUL HAVALİMANI",
+      "İST-İSTANBUL HAVALİMANI"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "SAW",
+    "name": "Sabiha Gökçen",
+    "city": "İstanbul (Asya)",
+    "latitude": 40.8986,
+    "longitude": 29.3092,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 999,
+    "dhmi_display_names": [
+      "S.GÖKÇEN",
+      "SABİHA GÖKÇEN",
+      "İST-S.GÖKÇEN",
+      "SABIHA GOKCEN",
+      "İSTANBUL / S. GÖKÇEN",
+      "İSTANBUL/S.GÖKÇEN"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "ESB",
+    "name": "Esenboğa",
+    "city": "Ankara",
+    "latitude": 40.1281,
+    "longitude": 32.9951,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 2,
+    "dhmi_display_names": [
+      "ESENBOĞA",
+      "ANKARA",
+      "ESB",
+      "ANKARA-ESENBOĞA"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "ADB",
+    "name": "Adnan Menderes",
+    "city": "İzmir",
+    "latitude": 38.2924,
+    "longitude": 27.157,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 3,
+    "dhmi_display_names": [
+      "A.MENDERES",
+      "İZMİR",
+      "ADNAN MENDERES",
+      "İZMİR-A.MENDERES"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "AYT",
+    "name": "Antalya",
+    "city": "Antalya",
+    "latitude": 36.8987,
+    "longitude": 30.8005,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 4,
+    "dhmi_display_names": [
+      "ANTALYA",
+      "AYT"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "TZX",
+    "name": "Trabzon",
+    "city": "Trabzon",
+    "latitude": 40.9951,
+    "longitude": 39.7897,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 8,
+    "dhmi_display_names": [
+      "TRABZON",
+      "TZX"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "GZT",
+    "name": "Oğuzeli",
+    "city": "Gaziantep",
+    "latitude": 36.9473,
+    "longitude": 37.4787,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 12,
+    "dhmi_display_names": [
+      "GAZİANTEP",
+      "OĞUZELİ",
+      "GZT"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "ASR",
+    "name": "Erkilet",
+    "city": "Kayseri",
+    "latitude": 38.7703,
+    "longitude": 35.4954,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 27,
+    "dhmi_display_names": [
+      "KAYSERİ",
+      "ERKİLET",
+      "ASR"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "BJV",
+    "name": "Milas-Bodrum",
+    "city": "Bodrum",
+    "latitude": 37.2506,
+    "longitude": 27.6643,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 6,
+    "dhmi_display_names": [
+      "BODRUM",
+      "MİLAS-BODRUM",
+      "MİLAS BODRUM",
+      "BJV"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "DLM",
+    "name": "Dalaman",
+    "city": "Dalaman",
+    "latitude": 36.7131,
+    "longitude": 28.7925,
+    "timezone": "Europe/Istanbul",
+    "dhmi_id": 5,
+    "dhmi_display_names": [
+      "DALAMAN",
+      "DLM"
+    ],
+    "country": "TR"
+  },
+  {
+    "iata": "DIY",
+    "name": "Diyarbakır",
+    "city": "Diyarbakır",
+    "country": "TR",
+    "latitude": 37.8939,
+    "longitude": 40.201,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "DİYARBAKIR",
+      "DIYARBAKIR",
+      "DIY"
+    ]
+  },
+  {
+    "iata": "SZF",
+    "name": "Samsun-Çarşamba",
+    "city": "Samsun",
+    "country": "TR",
+    "latitude": 41.2545,
+    "longitude": 36.5671,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "SAMSUN",
+      "ÇARŞAMBA",
+      "CARSAMBA",
+      "SAMSUN-ÇARŞAMBA",
+      "SZF"
+    ]
+  },
+  {
+    "iata": "VAN",
+    "name": "Van Ferit Melen",
+    "city": "Van",
+    "country": "TR",
+    "latitude": 38.4682,
+    "longitude": 43.3323,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "VAN",
+      "FERİT MELEN",
+      "FERIT MELEN",
+      "VAN-FERİT MELEN"
+    ]
+  },
+  {
+    "iata": "ERZ",
+    "name": "Erzurum",
+    "city": "Erzurum",
+    "country": "TR",
+    "latitude": 39.9565,
+    "longitude": 41.1702,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "ERZURUM",
+      "ERZ"
+    ]
+  },
+  {
+    "iata": "KYA",
+    "name": "Konya",
+    "city": "Konya",
+    "country": "TR",
+    "latitude": 37.979,
+    "longitude": 32.5619,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "KONYA",
+      "KYA"
+    ]
+  },
+  {
+    "iata": "MQM",
+    "name": "Mardin",
+    "city": "Mardin",
+    "country": "TR",
+    "latitude": 37.2233,
+    "longitude": 40.6317,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "MARDİN",
+      "MARDIN",
+      "MQM"
+    ]
+  },
+  {
+    "iata": "BAL",
+    "name": "Batman",
+    "city": "Batman",
+    "country": "TR",
+    "latitude": 37.929,
+    "longitude": 41.1166,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "BATMAN",
+      "BAL"
+    ]
+  },
+  {
+    "iata": "EZS",
+    "name": "Elazığ",
+    "city": "Elazığ",
+    "country": "TR",
+    "latitude": 38.6068,
+    "longitude": 39.2914,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "ELAZIĞ",
+      "ELAZIG",
+      "EZS"
+    ]
+  },
+  {
+    "iata": "NAV",
+    "name": "Nevşehir Kapadokya",
+    "city": "Nevşehir",
+    "country": "TR",
+    "latitude": 38.7719,
+    "longitude": 34.5345,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "NEVŞEHİR",
+      "NEVSEHIR",
+      "KAPADOKYA",
+      "NEVŞEHİR-KAPADOKYA",
+      "NAV"
+    ]
+  },
+  {
+    "iata": "RZV",
+    "name": "Rize-Artvin",
+    "city": "Rize",
+    "country": "TR",
+    "latitude": 41.1564,
+    "longitude": 40.8217,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "RİZE-ARTVİN",
+      "RIZE-ARTVIN",
+      "RİZE ARTVİN",
+      "RIZE ARTVIN",
+      "RZV"
+    ]
+  },
+  {
+    "iata": "HTY",
+    "name": "Hatay",
+    "city": "Hatay",
+    "country": "TR",
+    "latitude": 36.3622,
+    "longitude": 36.2822,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "HATAY",
+      "HTY"
+    ]
+  },
+  {
+    "iata": "GZP",
+    "name": "Gazipaşa-Alanya",
+    "city": "Alanya",
+    "country": "TR",
+    "latitude": 36.2992,
+    "longitude": 32.3006,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "GAZİPAŞA-ALANYA",
+      "GAZIPASA-ALANYA",
+      "GAZİPAŞA ALANYA",
+      "GAZIPASA ALANYA",
+      "GAZİPAŞA",
+      "GAZIPASA",
+      "GZP"
+    ]
+  },
+  {
+    "iata": "ADA",
+    "name": "Çukurova",
+    "city": "Adana",
+    "country": "TR",
+    "latitude": 36.9048,
+    "longitude": 35.2839,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "ÇUKUROVA",
+      "CUKUROVA",
+      "ADANA",
+      "ADANA-ÇUKUROVA",
+      "ADANA CUKUROVA",
+      "ADA"
+    ]
+  },
+  {
+    "iata": "ECN",
+    "name": "Ercan",
+    "city": "Lefkoşa",
+    "country": "CY",
+    "latitude": 35.1547,
+    "longitude": 33.4961,
+    "timezone": "Europe/Istanbul",
+    "dhmi_display_names": [
+      "ERCAN",
+      "LEFKOŞA",
+      "LEFKOSA",
+      "ECN"
+    ]
+  },
+  {
+    "iata": "TAS",
+    "name": "Tashkent International",
+    "city": "Tashkent",
+    "country": "UZ",
+    "latitude": 41.2579,
+    "longitude": 69.2812,
+    "timezone": "Asia/Tashkent",
+    "dhmi_display_names": [
+      "TAŞKENT",
+      "TASKENT",
+      "TASHKENT",
+      "TAS"
+    ]
+  },
+  {
+    "iata": "SKG",
+    "name": "Thessaloniki Makedonia",
+    "city": "Thessaloniki",
+    "country": "GR",
+    "latitude": 40.5197,
+    "longitude": 22.9709,
+    "timezone": "Europe/Athens",
+    "dhmi_display_names": [
+      "SELANİK",
+      "SELANIK",
+      "THESSALONIKI",
+      "SKG"
+    ]
+  },
+  {
+    "iata": "LHR",
+    "name": "London Heathrow",
+    "city": "London",
+    "country": "GB",
+    "latitude": 51.47,
+    "longitude": -0.4543,
+    "timezone": "Europe/London",
+    "dhmi_display_names": [
+      "LONDRA (LHR)",
+      "LONDRA-LHR",
+      "LONDRA LHR",
+      "LONDON HEATHROW",
+      "HEATHROW",
+      "LHR"
+    ]
+  },
+  {
+    "iata": "LGW",
+    "name": "London Gatwick",
+    "city": "London",
+    "country": "GB",
+    "latitude": 51.1537,
+    "longitude": -0.1821,
+    "timezone": "Europe/London",
+    "dhmi_display_names": [
+      "LONDRA (LGW)",
+      "LONDRA-LGW",
+      "LONDRA LGW",
+      "LONDON GATWICK",
+      "GATWICK",
+      "LGW"
+    ]
+  },
+  {
+    "iata": "STN",
+    "name": "London Stansted",
+    "city": "London",
+    "country": "GB",
+    "latitude": 51.886,
+    "longitude": 0.2389,
+    "timezone": "Europe/London",
+    "dhmi_display_names": [
+      "LONDRA (STN)",
+      "LONDRA-STN",
+      "LONDRA STN",
+      "LONDON STANSTED",
+      "STANSTED",
+      "STN"
+    ]
+  },
+  {
+    "iata": "CDG",
+    "name": "Paris Charles de Gaulle",
+    "city": "Paris",
+    "country": "FR",
+    "latitude": 49.0097,
+    "longitude": 2.5479,
+    "timezone": "Europe/Paris",
+    "dhmi_display_names": [
+      "PARIS (CDG)",
+      "PARİS (CDG)",
+      "PARIS-CDG",
+      "PARIS CDG",
+      "PARIS CHARLES DE GAULLE",
+      "PARİS",
+      "PARIS",
+      "CDG"
+    ]
+  },
+  {
+    "iata": "AMS",
+    "name": "Amsterdam Schiphol",
+    "city": "Amsterdam",
+    "country": "NL",
+    "latitude": 52.3105,
+    "longitude": 4.7683,
+    "timezone": "Europe/Amsterdam",
+    "dhmi_display_names": [
+      "AMSTERDAM",
+      "SCHIPHOL",
+      "AMS"
+    ]
+  },
+  {
+    "iata": "VIE",
+    "name": "Vienna International",
+    "city": "Vienna",
+    "country": "AT",
+    "latitude": 48.1103,
+    "longitude": 16.5697,
+    "timezone": "Europe/Vienna",
+    "dhmi_display_names": [
+      "VİYANA",
+      "VIYANA",
+      "VIENNA",
+      "WIEN",
+      "VIE"
+    ]
+  },
+  {
+    "iata": "GYD",
+    "name": "Heydar Aliyev International",
+    "city": "Baku",
+    "country": "AZ",
+    "latitude": 40.4675,
+    "longitude": 50.0467,
+    "timezone": "Asia/Baku",
+    "dhmi_display_names": [
+      "BAKÜ",
+      "BAKU",
+      "HEYDAR ALİYEV",
+      "HEYDAR ALIYEV",
+      "GYD"
+    ]
+  },
+  {
+    "iata": "ATH",
+    "name": "Athens Eleftherios Venizelos",
+    "city": "Athens",
+    "country": "GR",
+    "latitude": 37.9364,
+    "longitude": 23.9445,
+    "timezone": "Europe/Athens",
+    "dhmi_display_names": [
+      "ATİNA",
+      "AT?NA",
+      "ATINA",
+      "ATHENS",
+      "ATH"
+    ]
+  },
+  {
+    "iata": "FRA",
+    "name": "Frankfurt am Main",
+    "city": "Frankfurt",
+    "country": "DE",
+    "latitude": 50.0379,
+    "longitude": 8.5622,
+    "timezone": "Europe/Berlin",
+    "dhmi_display_names": [
+      "FRANKFURT",
+      "FRA"
+    ]
+  },
+  {
+    "iata": "BCN",
+    "name": "Barcelona-El Prat",
+    "city": "Barcelona",
+    "country": "ES",
+    "latitude": 41.2974,
+    "longitude": 2.0833,
+    "timezone": "Europe/Madrid",
+    "dhmi_display_names": [
+      "BARSELONA",
+      "BARCELONA",
+      "EL PRAT",
+      "BCN"
+    ]
+  },
+  {
+    "iata": "FCO",
+    "name": "Rome Fiumicino",
+    "city": "Rome",
+    "country": "IT",
+    "latitude": 41.8003,
+    "longitude": 12.2389,
+    "timezone": "Europe/Rome",
+    "dhmi_display_names": [
+      "ROMA",
+      "ROME",
+      "FIUMICINO",
+      "FCO"
+    ]
+  },
+  {
+    "iata": "CPH",
+    "name": "Copenhagen Kastrup",
+    "city": "Copenhagen",
+    "country": "DK",
+    "latitude": 55.618,
+    "longitude": 12.6508,
+    "timezone": "Europe/Copenhagen",
+    "dhmi_display_names": [
+      "KOPENHAG",
+      "COPENHAGEN",
+      "KASTRUP",
+      "CPH"
+    ]
+  },
+  {
+    "iata": "MAD",
+    "name": "Madrid-Barajas",
+    "city": "Madrid",
+    "country": "ES",
+    "latitude": 40.4719,
+    "longitude": -3.5626,
+    "timezone": "Europe/Madrid",
+    "dhmi_display_names": [
+      "MADRID",
+      "BARAJAS",
+      "MAD"
+    ]
+  },
+  {
+    "iata": "ZRH",
+    "name": "Zurich",
+    "city": "Zurich",
+    "country": "CH",
+    "latitude": 47.4647,
+    "longitude": 8.5492,
+    "timezone": "Europe/Zurich",
+    "dhmi_display_names": [
+      "ZÜRİH",
+      "ZURIH",
+      "ZURICH",
+      "ZRH"
+    ]
+  },
+  {
+    "iata": "CAI",
+    "name": "Cairo International",
+    "city": "Cairo",
+    "country": "EG",
+    "latitude": 30.1219,
+    "longitude": 31.4056,
+    "timezone": "Africa/Cairo",
+    "dhmi_display_names": [
+      "KAHİRE",
+      "KAHIRE",
+      "CAIRO",
+      "CAI"
+    ]
+  },
+  {
+    "iata": "MAN",
+    "name": "Manchester",
+    "city": "Manchester",
+    "country": "GB",
+    "latitude": 53.3537,
+    "longitude": -2.275,
+    "timezone": "Europe/London",
+    "dhmi_display_names": [
+      "MANCHESTER",
+      "MAN"
+    ]
+  },
+  {
+    "iata": "JFK",
+    "name": "John F. Kennedy International",
+    "city": "New York",
+    "country": "US",
+    "latitude": 40.6413,
+    "longitude": -73.7781,
+    "timezone": "America/New_York",
+    "dhmi_display_names": [
+      "NEW YORK",
+      "NEW YORK (JFK)",
+      "NEW YORK-JFK",
+      "JFK",
+      "KENNEDY"
+    ]
+  },
+  {
+    "iata": "BEG",
+    "name": "Belgrade Nikola Tesla",
+    "city": "Belgrade",
+    "country": "RS",
+    "latitude": 44.8184,
+    "longitude": 20.3091,
+    "timezone": "Europe/Belgrade",
+    "dhmi_display_names": [
+      "BELGRAD",
+      "BELGRADE",
+      "NIKOLA TESLA",
+      "BEG"
+    ]
+  },
+  {
+    "iata": "PRG",
+    "name": "Václav Havel Airport Prague",
+    "city": "Prague",
+    "country": "CZ",
+    "latitude": 50.1008,
+    "longitude": 14.2632,
+    "timezone": "Europe/Prague",
+    "dhmi_display_names": [
+      "PRAG",
+      "PRAGUE",
+      "PRG"
+    ]
+  },
+  {
+    "iata": "BUD",
+    "name": "Budapest Ferenc Liszt",
+    "city": "Budapest",
+    "country": "HU",
+    "latitude": 47.4369,
+    "longitude": 19.2556,
+    "timezone": "Europe/Budapest",
+    "dhmi_display_names": [
+      "BUDAPEŞTE",
+      "BUDAPESTE",
+      "BUDAPEST",
+      "BUD"
+    ]
+  },
+  {
+    "iata": "GVA",
+    "name": "Geneva",
+    "city": "Geneva",
+    "country": "CH",
+    "latitude": 46.2381,
+    "longitude": 6.109,
+    "timezone": "Europe/Zurich",
+    "dhmi_display_names": [
+      "CENEVRE",
+      "GENEVA",
+      "GVA"
+    ]
+  },
+  {
+    "iata": "BRU",
+    "name": "Brussels",
+    "city": "Brussels",
+    "country": "BE",
+    "latitude": 50.9014,
+    "longitude": 4.4844,
+    "timezone": "Europe/Brussels",
+    "dhmi_display_names": [
+      "BRÜKSEL",
+      "BRUKSEL",
+      "BRUSSELS",
+      "BRU"
+    ]
+  },
+  {
+    "iata": "MXP",
+    "name": "Milan Malpensa",
+    "city": "Milan",
+    "country": "IT",
+    "latitude": 45.6306,
+    "longitude": 8.7281,
+    "timezone": "Europe/Rome",
+    "dhmi_display_names": [
+      "MİLANO",
+      "MILANO",
+      "MILAN",
+      "MALPENSA",
+      "MXP"
+    ]
+  },
+  {
+    "iata": "MUC",
+    "name": "Munich",
+    "city": "Munich",
+    "country": "DE",
+    "latitude": 48.3538,
+    "longitude": 11.7861,
+    "timezone": "Europe/Berlin",
+    "dhmi_display_names": [
+      "MÜNİH",
+      "MUNIH",
+      "MUNICH",
+      "MUENCHEN",
+      "MUC"
+    ]
+  },
+  {
+    "iata": "OSL",
+    "name": "Oslo Gardermoen",
+    "city": "Oslo",
+    "country": "NO",
+    "latitude": 60.1939,
+    "longitude": 11.1004,
+    "timezone": "Europe/Oslo",
+    "dhmi_display_names": [
+      "OSLO",
+      "GARDERMOEN",
+      "OSL"
+    ]
+  },
+  {
+    "iata": "LIS",
+    "name": "Lisbon Humberto Delgado",
+    "city": "Lisbon",
+    "country": "PT",
+    "latitude": 38.7813,
+    "longitude": -9.1359,
+    "timezone": "Europe/Lisbon",
+    "dhmi_display_names": [
+      "LİZBON",
+      "L?ZBON",
+      "LIZBON",
+      "LISBON",
+      "LISBOA",
+      "LIS"
+    ]
+  },
+  {
+    "iata": "BER",
+    "name": "Berlin Brandenburg",
+    "city": "Berlin",
+    "country": "DE",
+    "latitude": 52.3667,
+    "longitude": 13.5033,
+    "timezone": "Europe/Berlin",
+    "dhmi_display_names": [
+      "BERLİN",
+      "BERLIN",
+      "BRANDENBURG",
+      "BER"
+    ]
+  },
+  {
+    "iata": "LAX",
+    "name": "Los Angeles International",
+    "city": "Los Angeles",
+    "country": "US",
+    "latitude": 33.9416,
+    "longitude": -118.4085,
+    "timezone": "America/Los_Angeles",
+    "dhmi_display_names": [
+      "LOS ANGELES",
+      "LAX"
+    ]
+  },
+  {
+    "iata": "DUS",
+    "name": "Düsseldorf",
+    "city": "Düsseldorf",
+    "country": "DE",
+    "latitude": 51.2895,
+    "longitude": 6.7668,
+    "timezone": "Europe/Berlin",
+    "dhmi_display_names": [
+      "DÜSSELDORF",
+      "DÜSELDORF",
+      "DUSELDORF",
+      "DUSSELDORF",
+      "DUS"
+    ]
+  },
+  {
+    "iata": "HAM",
+    "name": "Hamburg",
+    "city": "Hamburg",
+    "country": "DE",
+    "latitude": 53.6304,
+    "longitude": 9.9882,
+    "timezone": "Europe/Berlin",
+    "dhmi_display_names": [
+      "HAMBURG",
+      "HAM"
+    ]
+  },
+  {
+    "iata": "HEL",
+    "name": "Helsinki-Vantaa",
+    "city": "Helsinki",
+    "country": "FI",
+    "latitude": 60.3172,
+    "longitude": 24.9633,
+    "timezone": "Europe/Helsinki",
+    "dhmi_display_names": [
+      "HELSİNKİ",
+      "HELSINKI",
+      "VANTAA",
+      "HEL"
+    ]
+  },
+  {
+    "iata": "VCE",
+    "name": "Venice Marco Polo",
+    "city": "Venice",
+    "country": "IT",
+    "latitude": 45.5053,
+    "longitude": 12.3519,
+    "timezone": "Europe/Rome",
+    "dhmi_display_names": [
+      "VENEDİK",
+      "VENEDIK",
+      "VENICE",
+      "MARCO POLO",
+      "VCE"
+    ]
+  },
+  {
+    "iata": "OTP",
+    "name": "Bucharest Henri Coandă",
+    "city": "Bucharest",
+    "country": "RO",
+    "latitude": 44.5711,
+    "longitude": 26.085,
+    "timezone": "Europe/Bucharest",
+    "dhmi_display_names": [
+      "BÜKREŞ",
+      "BUKRES",
+      "BUCHAREST",
+      "HENRI COANDA",
+      "OTP"
+    ]
+  },
+  {
+    "iata": "VKO",
+    "name": "Moscow Vnukovo",
+    "city": "Moscow",
+    "country": "RU",
+    "latitude": 55.5915,
+    "longitude": 37.2615,
+    "timezone": "Europe/Moscow",
+    "dhmi_display_names": [
+      "MOSKOVA (VKO)",
+      "MOSKOVA-VKO",
+      "MOSKOVA VKO",
+      "VNUKOVO",
+      "MOSCOW VNUKOVO",
+      "VKO"
+    ]
+  },
+  {
+    "iata": "ARN",
+    "name": "Stockholm Arlanda",
+    "city": "Stockholm",
+    "country": "SE",
+    "latitude": 59.6519,
+    "longitude": 17.9186,
+    "timezone": "Europe/Stockholm",
+    "dhmi_display_names": [
+      "STOKHOLM",
+      "STOCKHOLM",
+      "ARLANDA",
+      "ARN"
+    ]
+  },
+  {
+    "iata": "SOF",
+    "name": "Sofia",
+    "city": "Sofia",
+    "country": "BG",
+    "latitude": 42.6967,
+    "longitude": 23.4114,
+    "timezone": "Europe/Sofia",
+    "dhmi_display_names": [
+      "SOFYA",
+      "SOFIA",
+      "SOF"
+    ]
+  },
+  {
+    "iata": "ORD",
+    "name": "Chicago O'Hare International",
+    "city": "Chicago",
+    "country": "US",
+    "latitude": 41.9786,
+    "longitude": -87.9048,
+    "timezone": "America/Chicago",
+    "dhmi_display_names": [
+      "ŞİKAGO",
+      "S?KAGO",
+      "SIKAGO",
+      "CHICAGO",
+      "OHARE",
+      "O'HARE",
+      "ORD"
+    ]
+  },
+  {
+    "iata": "ALA",
+    "name": "Almaty International",
+    "city": "Almaty",
+    "country": "KZ",
+    "latitude": 43.3521,
+    "longitude": 77.0405,
+    "timezone": "Asia/Almaty",
+    "dhmi_display_names": [
+      "ALMATI",
+      "ALMATY",
+      "ALA"
+    ]
+  },
+  {
+    "iata": "BHX",
+    "name": "Birmingham",
+    "city": "Birmingham",
+    "country": "GB",
+    "latitude": 52.4539,
+    "longitude": -1.748,
+    "timezone": "Europe/London",
+    "dhmi_display_names": [
+      "BIRMINGHAM",
+      "BİRMİNGHAM",
+      "BHX"
+    ]
+  },
+  {
+    "iata": "LYS",
+    "name": "Lyon-Saint Exupéry",
+    "city": "Lyon",
+    "country": "FR",
+    "latitude": 45.7256,
+    "longitude": 5.0811,
+    "timezone": "Europe/Paris",
+    "dhmi_display_names": [
+      "LİYON",
+      "LIYON",
+      "LYON",
+      "SAINT EXUPERY",
+      "LYS"
+    ]
+  },
+  {
+    "iata": "OPO",
+    "name": "Porto",
+    "city": "Porto",
+    "country": "PT",
+    "latitude": 41.2481,
+    "longitude": -8.6814,
+    "timezone": "Europe/Lisbon",
+    "dhmi_display_names": [
+      "PORTO",
+      "OPO"
+    ]
+  },
+  {
+    "iata": "TBS",
+    "name": "Tbilisi International",
+    "city": "Tbilisi",
+    "country": "GE",
+    "latitude": 41.6692,
+    "longitude": 44.9547,
+    "timezone": "Asia/Tbilisi",
+    "dhmi_display_names": [
+      "TİFLİS",
+      "TIFLIS",
+      "TBILISI",
+      "TBS"
+    ]
+  },
+  {
+    "iata": "STR",
+    "name": "Stuttgart",
+    "city": "Stuttgart",
+    "country": "DE",
+    "latitude": 48.6899,
+    "longitude": 9.222,
+    "timezone": "Europe/Berlin",
+    "dhmi_display_names": [
+      "STUTTGART",
+      "STUTGART",
+      "STR"
+    ]
+  },
+  {
+    "iata": "ALG",
+    "name": "Algiers Houari Boumediene",
+    "city": "Algiers",
+    "country": "DZ",
+    "latitude": 36.691,
+    "longitude": 3.2154,
+    "timezone": "Africa/Algiers",
+    "dhmi_display_names": [
+      "CEZAYİR",
+      "CEZAYIR",
+      "ALGIERS",
+      "HOUARI BOUMEDIENE",
+      "ALG"
+    ]
+  },
+  {
+    "iata": "IAD",
+    "name": "Washington Dulles International",
+    "city": "Washington",
+    "country": "US",
+    "latitude": 38.9531,
+    "longitude": -77.4565,
+    "timezone": "America/New_York",
+    "dhmi_display_names": [
+      "VAŞİNGTON",
+      "VAS?NGTON",
+      "VASINGTON",
+      "WASHINGTON",
+      "DULLES",
+      "IAD"
+    ]
+  },
+  {
+    "iata": "LED",
+    "name": "Saint Petersburg Pulkovo",
+    "city": "Saint Petersburg",
+    "country": "RU",
+    "latitude": 59.8003,
+    "longitude": 30.2625,
+    "timezone": "Europe/Moscow",
+    "dhmi_display_names": [
+      "ST PETERSBURG",
+      "ST. PETERSBURG",
+      "SAINT PETERSBURG",
+      "PETERSBURG",
+      "PULKOVO",
+      "LED"
+    ]
+  },
+  {
+    "iata": "MIA",
+    "name": "Miami International",
+    "city": "Miami",
+    "country": "US",
+    "latitude": 25.7959,
+    "longitude": -80.287,
+    "timezone": "America/New_York",
+    "dhmi_display_names": [
+      "MIAMI",
+      "MİAMİ",
+      "MIA"
+    ]
+  },
+  {
+    "iata": "SJJ",
+    "name": "Sarajevo",
+    "city": "Sarajevo",
+    "country": "BA",
+    "latitude": 43.8246,
+    "longitude": 18.3315,
+    "timezone": "Europe/Sarajevo",
+    "dhmi_display_names": [
+      "SARAYBOSNA",
+      "SARAJEVO",
+      "SJJ"
+    ]
+  },
+  {
+    "iata": "BKK",
+    "name": "Suvarnabhumi",
+    "city": "Bangkok",
+    "country": "TH",
+    "latitude": 13.69,
+    "longitude": 100.7501,
+    "timezone": "Asia/Bangkok",
+    "dhmi_display_names": [
+      "BANGKOK",
+      "SUVARNABHUMI",
+      "BKK"
+    ]
+  },
+  {
+    "iata": "BLQ",
+    "name": "Bologna Guglielmo Marconi",
+    "city": "Bologna",
+    "country": "IT",
+    "latitude": 44.5354,
+    "longitude": 11.2887,
+    "timezone": "Europe/Rome",
+    "dhmi_display_names": [
+      "BOLOGNA",
+      "MARCONI",
+      "BLQ"
+    ]
+  },
+  {
+    "iata": "LUX",
+    "name": "Luxembourg-Findel",
+    "city": "Luxembourg",
+    "country": "LU",
+    "latitude": 49.6266,
+    "longitude": 6.2115,
+    "timezone": "Europe/Luxembourg",
+    "dhmi_display_names": [
+      "LÜKSEMBURG",
+      "LUKSEMBURG",
+      "LUXEMBOURG",
+      "FINDEL",
+      "LUX"
+    ]
+  },
+  {
+    "iata": "HAJ",
+    "name": "Hannover",
+    "city": "Hannover",
+    "country": "DE",
+    "latitude": 52.4611,
+    "longitude": 9.685,
+    "timezone": "Europe/Berlin",
+    "dhmi_display_names": [
+      "HANOVER",
+      "HANNOVER",
+      "HAJ"
+    ]
+  },
+  {
+    "iata": "INI",
+    "name": "Niš Constantine the Great",
+    "city": "Niš",
+    "country": "RS",
+    "latitude": 43.3373,
+    "longitude": 21.8537,
+    "timezone": "Europe/Belgrade",
+    "dhmi_display_names": [
+      "NİŞ",
+      "NIS",
+      "NIŠ",
+      "INI"
+    ]
+  },
+  {
+    "iata": "CGN",
+    "name": "Cologne Bonn",
+    "city": "Cologne",
+    "country": "DE",
+    "latitude": 50.8659,
+    "longitude": 7.1427,
+    "timezone": "Europe/Berlin",
+    "dhmi_display_names": [
+      "KÖLN",
+      "KOLN",
+      "COLOGNE",
+      "CGN"
+    ]
+  },
+  {
+    "iata": "KUL",
+    "name": "Kuala Lumpur International",
+    "city": "Kuala Lumpur",
+    "country": "MY",
+    "latitude": 2.7456,
+    "longitude": 101.7099,
+    "timezone": "Asia/Kuala_Lumpur",
+    "dhmi_display_names": [
+      "KUALA LUMPUR",
+      "KUL"
+    ]
+  },
+  {
+    "iata": "CMN",
+    "name": "Casablanca Mohammed V",
+    "city": "Casablanca",
+    "country": "MA",
+    "latitude": 33.3675,
+    "longitude": -7.5897,
+    "timezone": "Africa/Casablanca",
+    "dhmi_display_names": [
+      "KAZABLANKA",
+      "CASABLANCA",
+      "MOHAMMED V",
+      "CMN"
+    ]
+  },
+  {
+    "iata": "VLC",
+    "name": "Valencia",
+    "city": "Valencia",
+    "country": "ES",
+    "latitude": 39.4893,
+    "longitude": -0.4816,
+    "timezone": "Europe/Madrid",
+    "dhmi_display_names": [
+      "VALENSİYA",
+      "VALENSIYA",
+      "VALENCIA",
+      "VLC"
+    ]
+  },
+  {
+    "iata": "WAW",
+    "name": "Warsaw Chopin",
+    "city": "Warsaw",
+    "country": "PL",
+    "latitude": 52.1657,
+    "longitude": 20.9671,
+    "timezone": "Europe/Warsaw",
+    "dhmi_display_names": [
+      "VARŞOVA",
+      "VARSOVA",
+      "WARSAW",
+      "WARSZAWA",
+      "CHOPIN",
+      "WAW"
+    ]
+  },
+  {
+    "iata": "MLA",
+    "name": "Malta International",
+    "city": "Luqa",
+    "country": "MT",
+    "latitude": 35.8575,
+    "longitude": 14.4775,
+    "timezone": "Europe/Malta",
+    "dhmi_display_names": [
+      "MALTA",
+      "LUQA",
+      "MLA"
+    ]
+  },
+  {
+    "iata": "ZAG",
+    "name": "Zagreb Franjo Tuđman",
+    "city": "Zagreb",
+    "country": "HR",
+    "latitude": 45.7429,
+    "longitude": 16.0688,
+    "timezone": "Europe/Zagreb",
+    "dhmi_display_names": [
+      "ZAGREB",
+      "ZAG"
+    ]
+  },
+  {
+    "iata": "RIX",
+    "name": "Riga International",
+    "city": "Riga",
+    "country": "LV",
+    "latitude": 56.9236,
+    "longitude": 23.9711,
+    "timezone": "Europe/Riga",
+    "dhmi_display_names": [
+      "RİGA",
+      "RIGA",
+      "RIX"
+    ]
+  },
+  {
+    "iata": "DXB",
+    "name": "Dubai International",
+    "city": "Dubai",
+    "country": "AE",
+    "latitude": 25.2532,
+    "longitude": 55.3657,
+    "timezone": "Asia/Dubai",
+    "dhmi_display_names": [
+      "DUBAİ",
+      "DUBAI",
+      "DXB"
+    ]
+  },
+  {
+    "iata": "JED",
+    "name": "King Abdulaziz International",
+    "city": "Jeddah",
+    "country": "SA",
+    "latitude": 21.6796,
+    "longitude": 39.1565,
+    "timezone": "Asia/Riyadh",
+    "dhmi_display_names": [
+      "CİDDE",
+      "CIDDE",
+      "JEDDAH",
+      "KING ABDULAZIZ",
+      "JED"
+    ]
+  },
+  {
+    "iata": "IAH",
+    "name": "Houston George Bush Intercontinental",
+    "city": "Houston",
+    "country": "US",
+    "latitude": 29.9844,
+    "longitude": -95.3414,
+    "timezone": "America/Chicago",
+    "dhmi_display_names": [
+      "HOUSTON",
+      "GEORGE BUSH",
+      "INTERCONTINENTAL",
+      "IAH"
+    ]
+  },
+  {
+    "iata": "DUB",
+    "name": "Dublin",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.4213,
+    "longitude": -6.2701,
+    "timezone": "Europe/Dublin",
+    "dhmi_display_names": [
+      "DUBLİN",
+      "DUBL?N",
+      "DUBLIN",
+      "DUB"
+    ]
+  },
+  {
+    "iata": "EDI",
+    "name": "Edinburgh",
+    "city": "Edinburgh",
+    "country": "GB",
+    "latitude": 55.95,
+    "longitude": -3.3725,
+    "timezone": "Europe/London",
+    "dhmi_display_names": [
+      "EDİNBURGH",
+      "ED?NBURGH",
+      "EDINBURGH",
+      "EDI"
+    ]
+  },
+  {
+    "iata": "ICN",
+    "name": "Incheon International",
+    "city": "Seoul",
+    "country": "KR",
+    "latitude": 37.4602,
+    "longitude": 126.4407,
+    "timezone": "Asia/Seoul",
+    "dhmi_display_names": [
+      "SEUL",
+      "SEOUL",
+      "INCHEON",
+      "SEUL/INCHEON",
+      "SEUL-INCHEON",
+      "ICN"
+    ]
+  },
+  {
+    "iata": "SVO",
+    "name": "Moscow Sheremetyevo",
+    "city": "Moscow",
+    "country": "RU",
+    "latitude": 55.9726,
+    "longitude": 37.4146,
+    "timezone": "Europe/Moscow",
+    "dhmi_display_names": [
+      "MOSKOVA (SVO)",
+      "MOSKOVA-SVO",
+      "MOSKOVA SVO",
+      "SHEREMETYEVO",
+      "MOSCOW SHEREMETYEVO",
+      "SVO"
+    ]
+  },
+  {
+    "iata": "ATL",
+    "name": "Hartsfield-Jackson Atlanta International",
+    "city": "Atlanta",
+    "country": "US",
+    "latitude": 33.6407,
+    "longitude": -84.4277,
+    "timezone": "America/New_York",
+    "dhmi_display_names": [
+      "ATLANTA",
+      "HARTSFIELD",
+      "HARTSFIELD-JACKSON",
+      "ATL"
+    ]
+  }
+]

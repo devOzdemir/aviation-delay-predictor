@@ -1,0 +1,6 @@
+# Additional packages layered on top of the apache/airflow image.
+# Installed via `uv pip install --system` in docker/airflow/Dockerfile.
+#
+# Providers kept pinned for reproducibility.
+apache-airflow-providers-postgres==6.6.3
+apache-airflow-providers-fab==3.6.1

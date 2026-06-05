@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Ana Sayfa — ADP{% endblock %}
+{% block content %}
+
+<div class="jumbotron p-5 rounded bg-light mb-4">
+  <h1 class="display-5 fw-bold">Uçuş Gecikme Tahmini</h1>
+  <p class="lead">
+    İki paralel model pist'i aynı arayüzde.
+  </p>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">
+          US 2019 PoC
+          <span class="badge bg-{% if models.poc=='ready' %}success{% else %}secondary{% endif %}">
+            {% if models.poc=='ready' %}Hazır{% else %}Yüklenmedi{% endif %}
+          </span>
+        </h5>
+        <p class="card-text">
+          Kaggle 2019 ABD iç hat uçuş veri setiyle (6.5M satır, inline NOAA hava)
+          eğitilmiş bir sınıflandırıcı + regresör. Canlı DHMİ verisi birikirken
+          bu pist anlık tahmin üretebilir.
+        </p>
+        <dl class="row small mb-0">
+          <dt class="col-sm-5">Sınıflandırıcı F1</dt>
+          <dd class="col-sm-7">0.261 (Staging)</dd>
+          <dt class="col-sm-5">Regresör RMSE</dt>
+          <dd class="col-sm-7">26.86 dk</dd>
+        </dl>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <a href="{{ url_for('poc_form') }}" class="btn btn-primary">Tahmin yap →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">
+          Türkiye DHMİ
+          <span class="badge bg-{% if models.live=='ready' %}success{% else %}secondary{% endif %}">
+            {% if models.live=='ready' %}Hazır{% else %}Veri birikiyor{% endif %}
+          </span>
+        </h5>
+        <p class="card-text">
+          10 Türk havalimanını kapsayan canlı DHMİ scraper'ı + Open-Meteo hava
+          verisiyle eğitilecek. Model yeterli veri birikince (1-2 hafta)
+          Production'a promote edilir; bu sekme otomatik devreye girer.
+        </p>
+        <dl class="row small mb-0">
+          <dt class="col-sm-5">Scraper</dt>
+          <dd class="col-sm-7">54 airport / 4h scrape</dd>
+          <dt class="col-sm-5">ML target</dt>
+          <dd class="col-sm-7">F1 ≥ 0.65, RMSE ≤ 25 dk</dd>
+        </dl>
+      </div>
+      <div class="card-footer bg-white border-0">
+        <a href="{{ url_for('live_form') }}" class="btn btn-outline-primary">Formu gör →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

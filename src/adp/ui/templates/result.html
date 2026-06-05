@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Tahmin Sonucu — ADP{% endblock %}
+{% block content %}
+
+<h2>Tahmin Sonucu
+  <span class="badge bg-{% if result.track=='poc' %}primary{% else %}success{% endif %}">
+    {{ 'US 2019 PoC' if result.track=='poc' else 'Türkiye DHMİ' }}
+  </span>
+</h2>
+
+<div class="row g-4 my-3">
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <div class="display-1 {% if result.prediction.is_delayed %}text-danger{% else %}text-success{% endif %}">
+          {% if result.prediction.is_delayed %}⚠{% else %}✓{% endif %}
+        </div>
+        <h3>{{ "%.1f" | format(result.prediction.delay_probability * 100) }}%</h3>
+        <p class="text-muted">Gecikme olasılığı (&gt; 15 dk)</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <div class="display-3 text-primary">
+          {{ result.prediction.predicted_delay_min if result.prediction.predicted_delay_min is not none else '–' }} dk
+        </div>
+        <p class="text-muted">Tahmini gecikme süresi</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header">Model bilgisi</div>
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Classifier</dt>
+      <dd class="col-sm-9">{{ result.model_info.classifier.name }} v{{ result.model_info.classifier.version }} ({{ result.model_info.classifier.stage }})</dd>
+      {% if result.model_info.regressor %}
+      <dt class="col-sm-3">Regressor</dt>
+      <dd class="col-sm-9">{{ result.model_info.regressor.name }} v{{ result.model_info.regressor.version }} ({{ result.model_info.regressor.stage }})</dd>
+      {% endif %}
+      <dt class="col-sm-3">Tahmin ID</dt>
+      <dd class="col-sm-9">#{{ result.prediction_id }}</dd>
+      <dt class="col-sm-3">Zaman</dt>
+      <dd class="col-sm-9">{{ result.predicted_at }}</dd>
+    </dl>
+  </div>
+</div>
+
+<a href="{{ url_for('poc_form' if result.track=='poc' else 'live_form') }}" class="btn btn-outline-primary">← Başka bir tahmin</a>
+
+{% endblock %}

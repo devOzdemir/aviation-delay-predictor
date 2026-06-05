@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}PoC Tahmin — ADP{% endblock %}
+{% block content %}
+
+<h2>US 2019 — Gecikme Tahmini</h2>
+<p class="text-muted">
+  Kalkış / varış / havayolu + <strong>hava koşulları</strong>. Kaggle 2019
+  NOAA verisiyle eğitildi; birimler °F · inç · mph. Havalimanı seçince
+  typical aylık değerler default'a düşer; istersen "hava koşulunu değiştir"
+  kutusundan senaryo kur ve tahmin et.
+</p>
+
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+<form method="post" action="{{ url_for('poc_predict') }}" id="poc-form">
+  <div class="card mb-3">
+    <div class="card-header fw-bold">Uçuş Bilgisi</div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Kalkış Havalimanı</label>
+          <select id="origin-preset" class="form-select" required>
+            {% for a in us_airports %}
+            <option value="{{ a.iata }}" {% if loop.first %}selected{% endif %}>{{ a.iata }} — {{ a.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Varış Havalimanı</label>
+          <select id="dest-preset" class="form-select" required>
+            {% for a in us_airports %}
+            <option value="{{ a.iata }}" {% if loop.index0 == 1 %}selected{% endif %}>{{ a.iata }} — {{ a.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Havayolu</label>
+          <select name="airline_name" class="form-select" required>
+            <option>Southwest Airlines Co.</option>
+            <option>Delta Air Lines Inc.</option>
+            <option>American Airlines Inc.</option>
+            <option>United Air Lines Inc.</option>
+            <option>JetBlue Airways</option>
+            <option>Alaska Airlines Inc.</option>
+            <option>Spirit Air Lines</option>
+          </select>
+        </div>
+
+        <div class="col-md-5">
+          <label class="form-label">Kalkış Tarihi & Saati (UTC)</label>
+          <input type="datetime-local" id="scheduled" class="form-control" required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Uçak Yaşı (yıl)</label>
+          <input type="number" name="plane_age" class="form-control" min="0" max="60" value="8" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Koltuk Sayısı</label>
+          <input type="number" name="number_of_seats" class="form-control" min="50" max="500" value="143" required>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header fw-bold d-flex justify-content-between align-items-center">
+      Hava Koşulları (kalkış noktası) — NOAA formatında
+      <button type="button" id="reset-weather" class="btn btn-sm btn-outline-secondary">
+        Aylık ortalamaya sıfırla
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Sıcaklık (°F, TMAX)</label>
+          <input type="number" step="0.1" name="origin_temperature_c" id="origin_temperature_c" class="form-control" value="65" required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Rüzgar (mph, AWND)</label>
+          <input type="number" step="0.1" name="origin_wind_speed_kmh" id="origin_wind_speed_kmh" class="form-control" value="3" required>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Yağış (inç, PRCP)</label>
+          <input type="number" step="0.01" name="origin_precipitation_mm" id="origin_precipitation_mm" class="form-control" value="0" required>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Kar (inç, SNOW)</label>
+          <input type="number" step="0.01" name="origin_snow_mm" id="origin_snow_mm" class="form-control" value="0" required>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Kar derinliği (SNWD)</label>
+          <input type="number" step="0.01" name="origin_snow_depth" id="origin_snow_depth" class="form-control" value="0" required>
+        </div>
+      </div>
+      <p class="small text-muted mt-2 mb-0">
+        Değerleri elle girerek "aynı uçuşta 92°F veya 40°F olsaydı ne olurdu?"
+        senaryosunu karşılaştırabilirsin.
+      </p>
+    </div>
+  </div>
+
+  <!-- Operasyonel aggregates — otomatik, gizli -->
+  <input type="hidden" name="departure_month" id="f_departure_month">
+  <input type="hidden" name="departure_day_of_week" id="f_departure_day_of_week">
+  <input type="hidden" name="dep_time_blk" id="f_dep_time_blk">
+  <input type="hidden" name="distance_group" id="f_distance_group" value="4">
+  <input type="hidden" name="segment_number" id="f_segment_number" value="1">
+  <input type="hidden" name="concurrent_flights" id="f_concurrent_flights">
+  <input type="hidden" name="airport_flights_month" id="f_airport_flights_month">
+  <input type="hidden" name="airline_flights_month" value="75000">
+  <input type="hidden" name="airline_airport_flights_month" value="5000">
+  <input type="hidden" name="avg_monthly_pass_airport" id="f_avg_monthly_pass_airport">
+  <input type="hidden" name="avg_monthly_pass_airline" value="10000000">
+  <input type="hidden" name="flt_attendants_per_pass" value="0.00008">
+  <input type="hidden" name="ground_serv_per_pass" value="0.00012">
+  <input type="hidden" name="origin_iata" id="f_origin_iata">
+  <input type="hidden" name="latitude" id="f_latitude">
+  <input type="hidden" name="longitude" id="f_longitude">
+  <input type="hidden" name="destination_iata" id="f_destination_iata">
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary btn-lg" {% if models.poc!='ready' %}disabled{% endif %}>
+      Tahmin Et
+    </button>
+    <span class="text-muted ms-3 small">Havayolu × Havalimanı × Zaman × Hava → rötar olasılığı + beklenen gecikme</span>
+  </div>
+</form>
+
+<script>
+const AIRPORTS = {{ us_airports|tojson }};
+
+function getAp(id) { return AIRPORTS.find(a => a.iata === id); }
+function setHidden(id, val) { document.getElementById(id).value = val; }
+
+function fillAggregates() {
+  const origin = getAp(document.getElementById("origin-preset").value);
+  const dest = getAp(document.getElementById("dest-preset").value);
+  if (!origin || !dest) return;
+
+  setHidden("f_origin_iata", origin.name);
+  setHidden("f_latitude", origin.lat);
+  setHidden("f_longitude", origin.lon);
+  setHidden("f_airport_flights_month", origin.flights_month);
+  setHidden("f_avg_monthly_pass_airport", origin.pass_month);
+  setHidden("f_concurrent_flights", origin.concurrent);
+  setHidden("f_destination_iata", dest.name);
+
+  // Distance group
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(dest.lat - origin.lat), dLon = toRad(dest.lon - origin.lon);
+  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(origin.lat))*Math.cos(toRad(dest.lat))*Math.sin(dLon/2)**2;
+  const miles = 2 * 6371 * Math.asin(Math.sqrt(a)) / 1.609;
+  const groups = [250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500];
+  let dg = 1;
+  for (let i = 0; i < groups.length; i++) if (miles >= groups[i]) dg = i + 2;
+  setHidden("f_distance_group", dg);
+}
+
+function fillTemporal() {
+  const dt = new Date(document.getElementById("scheduled").value);
+  if (isNaN(dt)) return;
+  setHidden("f_departure_month", dt.getUTCMonth() + 1);
+  setHidden("f_departure_day_of_week", (dt.getUTCDay() + 6) % 7);
+  const hh = String(dt.getUTCHours()).padStart(2, "0") + "00";
+  const ee = String(dt.getUTCHours()).padStart(2, "0") + "59";
+  setHidden("f_dep_time_blk", `${hh}-${ee}`);
+}
+
+function resetWeatherToTypical() {
+  const origin = getAp(document.getElementById("origin-preset").value);
+  const dt = new Date(document.getElementById("scheduled").value);
+  const month = isNaN(dt) ? 6 : dt.getUTCMonth() + 1;
+  if (!origin) return;
+  document.getElementById("origin_temperature_c").value = origin.avg_temp_by_month[month - 1];
+  document.getElementById("origin_wind_speed_kmh").value = origin.avg_wind;
+  document.getElementById("origin_precipitation_mm").value = 0;
+  document.getElementById("origin_snow_mm").value = 0;
+  document.getElementById("origin_snow_depth").value = 0;
+}
+
+document.getElementById("origin-preset").addEventListener("change", () => { fillAggregates(); resetWeatherToTypical(); });
+document.getElementById("dest-preset").addEventListener("change", fillAggregates);
+document.getElementById("scheduled").addEventListener("change", () => { fillTemporal(); resetWeatherToTypical(); });
+document.getElementById("reset-weather").addEventListener("click", resetWeatherToTypical);
+
+const now = new Date();
+document.getElementById("scheduled").value = now.toISOString().slice(0, 16);
+fillAggregates(); fillTemporal(); resetWeatherToTypical();
+</script>
+
+{% endblock %}

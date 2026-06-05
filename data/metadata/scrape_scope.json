@@ -1,0 +1,326 @@
+[
+  {
+    "iata": "ESB",
+    "dhmi_id": 2,
+    "name": "Ankara Esenboğa Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "ADB",
+    "dhmi_id": 3,
+    "name": "İzmir Adnan Menderes Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "AYT",
+    "dhmi_id": 4,
+    "name": "Antalya Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "DLM",
+    "dhmi_id": 5,
+    "name": "Muğla Dalaman Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "BJV",
+    "dhmi_id": 6,
+    "name": "Muğla Milas - Bodrum Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "TZX",
+    "dhmi_id": 8,
+    "name": "Trabzon Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "GZT",
+    "dhmi_id": 12,
+    "name": "Gaziantep Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "ASR",
+    "dhmi_id": 27,
+    "name": "Kayseri Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "IST",
+    "dhmi_id": 57,
+    "name": "İstanbul Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "SAW",
+    "dhmi_id": 999,
+    "name": "İstanbul Sabiha Gökçen Havalimanı",
+    "is_target": true
+  },
+  {
+    "iata": "D9",
+    "dhmi_id": 9,
+    "name": "Isparta Süleyman Demirel Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D10",
+    "dhmi_id": 10,
+    "name": "Kapadokya Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D11",
+    "dhmi_id": 11,
+    "name": "Erzurum Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D13",
+    "dhmi_id": 13,
+    "name": "Adıyaman Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D14",
+    "dhmi_id": 14,
+    "name": "Ağrı Ahmed-i Hani Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D15",
+    "dhmi_id": 15,
+    "name": "Amasya Merzifon Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D16",
+    "dhmi_id": 16,
+    "name": "Balıkesir Koca Seyit Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D18",
+    "dhmi_id": 18,
+    "name": "Bursa Yenişehir Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D19",
+    "dhmi_id": 19,
+    "name": "Çanakkale Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D20",
+    "dhmi_id": 20,
+    "name": "Denizli Çardak Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D21",
+    "dhmi_id": 21,
+    "name": "Diyarbakır Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D22",
+    "dhmi_id": 22,
+    "name": "Elazığ Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D23",
+    "dhmi_id": 23,
+    "name": "Erzincan Yıldırım Akbulut Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D24",
+    "dhmi_id": 24,
+    "name": "Hatay Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D25",
+    "dhmi_id": 25,
+    "name": "Kahramanmaraş Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D26",
+    "dhmi_id": 26,
+    "name": "Kars Harakani Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D28",
+    "dhmi_id": 28,
+    "name": "Konya Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D29",
+    "dhmi_id": 29,
+    "name": "Malatya Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D30",
+    "dhmi_id": 30,
+    "name": "Mardin Prof. Dr. Aziz Sancar Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D32",
+    "dhmi_id": 32,
+    "name": "Samsun Çarşamba Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D33",
+    "dhmi_id": 33,
+    "name": "Siirt Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D34",
+    "dhmi_id": 34,
+    "name": "Sinop Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D35",
+    "dhmi_id": 35,
+    "name": "Sivas Nuri Demirağ Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D36",
+    "dhmi_id": 36,
+    "name": "Şanlıurfa Gap Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D37",
+    "dhmi_id": 37,
+    "name": "Tekirdağ Çorlu Atatürk Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D38",
+    "dhmi_id": 38,
+    "name": "Tokat Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D40",
+    "dhmi_id": 40,
+    "name": "Van Ferit Melen Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D42",
+    "dhmi_id": 42,
+    "name": "Antalya Gazipaşa - Alanya Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D44",
+    "dhmi_id": 44,
+    "name": "Batman Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D45",
+    "dhmi_id": 45,
+    "name": "Kocaeli Cengiz Topel Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D46",
+    "dhmi_id": 46,
+    "name": "Iğdır Şehit Bülent Aydın Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D47",
+    "dhmi_id": 47,
+    "name": "Bingöl Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D48",
+    "dhmi_id": 48,
+    "name": "Zafer Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D49",
+    "dhmi_id": 49,
+    "name": "Kastamonu Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D50",
+    "dhmi_id": 50,
+    "name": "Şırnak Şerafettin Elçi Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D54",
+    "dhmi_id": 54,
+    "name": "Ordu-Giresun Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D55",
+    "dhmi_id": 55,
+    "name": "Hakkari Yüksekova Selahaddin Eyyubi Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D56",
+    "dhmi_id": 56,
+    "name": "Muş Sultan Alparslan Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D67",
+    "dhmi_id": 67,
+    "name": "Zonguldak Çaycuma Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D68",
+    "dhmi_id": 68,
+    "name": "Çukurova Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D995",
+    "dhmi_id": 995,
+    "name": "Balıkesir Merkez Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D996",
+    "dhmi_id": 996,
+    "name": "Çanakkale Gökçeada Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D997",
+    "dhmi_id": 997,
+    "name": "Uşak Havalimanı",
+    "is_target": false
+  },
+  {
+    "iata": "D998",
+    "dhmi_id": 998,
+    "name": "Rize-Artvin Havalimanı",
+    "is_target": false
+  }
+]

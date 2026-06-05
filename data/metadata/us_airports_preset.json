@@ -1,0 +1,90 @@
+[
+  {
+    "iata": "ATL",
+    "name": "Hartsfield-Jackson Atlanta International",
+    "lat": 33.6407,
+    "lon": -84.4277,
+    "flights_month": 32000,
+    "pass_month": 8500000,
+    "concurrent": 45,
+    "avg_temp_by_month": [45, 50, 58, 65, 72, 79, 81, 81, 76, 66, 57, 48],
+    "avg_wind": 3.2
+  },
+  {
+    "iata": "LAX",
+    "name": "Los Angeles International",
+    "lat": 33.9416,
+    "lon": -118.4085,
+    "flights_month": 24000,
+    "pass_month": 7200000,
+    "concurrent": 38,
+    "avg_temp_by_month": [58, 60, 62, 64, 65, 68, 71, 72, 71, 67, 62, 58],
+    "avg_wind": 3.0
+  },
+  {
+    "iata": "ORD",
+    "name": "Chicago O'Hare International",
+    "lat": 41.9742,
+    "lon": -87.9073,
+    "flights_month": 25000,
+    "pass_month": 6800000,
+    "concurrent": 40,
+    "avg_temp_by_month": [26, 30, 40, 51, 62, 72, 77, 76, 68, 56, 43, 30],
+    "avg_wind": 4.1
+  },
+  {
+    "iata": "DFW",
+    "name": "Dallas Fort Worth International",
+    "lat": 32.8998,
+    "lon": -97.0403,
+    "flights_month": 22000,
+    "pass_month": 6200000,
+    "concurrent": 36,
+    "avg_temp_by_month": [45, 50, 59, 67, 75, 83, 87, 87, 80, 69, 58, 48],
+    "avg_wind": 3.6
+  },
+  {
+    "iata": "DEN",
+    "name": "Denver International",
+    "lat": 39.8561,
+    "lon": -104.6737,
+    "flights_month": 20000,
+    "pass_month": 5500000,
+    "concurrent": 32,
+    "avg_temp_by_month": [30, 33, 41, 49, 58, 69, 75, 73, 63, 51, 39, 31],
+    "avg_wind": 3.3
+  },
+  {
+    "iata": "JFK",
+    "name": "John F Kennedy International",
+    "lat": 40.6413,
+    "lon": -73.7781,
+    "flights_month": 16000,
+    "pass_month": 5300000,
+    "concurrent": 28,
+    "avg_temp_by_month": [31, 33, 41, 52, 62, 72, 78, 76, 69, 58, 47, 36],
+    "avg_wind": 4.0
+  },
+  {
+    "iata": "SFO",
+    "name": "San Francisco International",
+    "lat": 37.6213,
+    "lon": -122.379,
+    "flights_month": 14000,
+    "pass_month": 4500000,
+    "concurrent": 25,
+    "avg_temp_by_month": [51, 54, 56, 58, 60, 63, 64, 65, 66, 62, 56, 51],
+    "avg_wind": 3.8
+  },
+  {
+    "iata": "LAS",
+    "name": "Harry Reid International (Las Vegas)",
+    "lat": 36.08,
+    "lon": -115.152,
+    "flights_month": 13056,
+    "pass_month": 1903352,
+    "concurrent": 22,
+    "avg_temp_by_month": [46, 52, 59, 68, 77, 87, 92, 90, 82, 68, 55, 46],
+    "avg_wind": 2.9
+  }
+]

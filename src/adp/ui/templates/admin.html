@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}ADP · Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Operasyonel Gösterge Paneli</h3>
+  <small class="text-muted">Snapshot: {{ overview.get("generated_at", "—") }}</small>
+</div>
+
+{% if error %}
+<div class="alert alert-warning">{{ error }}</div>
+{% endif %}
+
+<!-- ========== Pipeline health ========== -->
+<div class="card mb-3">
+  <div class="card-header bg-light fw-semibold">Pipeline Sağlığı</div>
+  <div class="card-body">
+    {% set p = overview.get("pipeline", {}) %}
+    {% if p.get("error") %}
+      <div class="text-danger small">Hata: {{ p.error }}</div>
+    {% else %}
+    <div class="row text-center g-3">
+      <div class="col">
+        <div class="text-muted small">Bronze</div>
+        <div class="fs-4 fw-bold">{{ "{:,}".format(p.bronze_rows or 0) }}</div>
+      </div>
+      <div class="col">
+        <div class="text-muted small">Silver</div>
+        <div class="fs-4 fw-bold">{{ "{:,}".format(p.silver_rows or 0) }}</div>
+      </div>
+      <div class="col">
+        <div class="text-muted small">Gold</div>
+        <div class="fs-4 fw-bold">{{ "{:,}".format(p.gold_rows or 0) }}</div>
+      </div>
+      <div class="col">
+        <div class="text-muted small">Gecikme oranı</div>
+        <div class="fs-4 fw-bold">{{ "{:.1%}".format(p.gold_delayed_ratio or 0) }}</div>
+      </div>
+      <div class="col">
+        <div class="text-muted small">Tahmin (7g)</div>
+        <div class="fs-4 fw-bold">{{ p.predictions_last_7d or 0 }}</div>
+      </div>
+      <div class="col">
+        <div class="text-muted small">Son scrape (sa)</div>
+        <div class="fs-4 fw-bold">
+          {% set hsls = p.get("hours_since_last_scrape") %}{% if hsls is not none %}{{ "%.1f"|format(hsls) }}{% else %}—{% endif %}
+        </div>
+      </div>
+    </div>
+    <p class="text-muted small mb-0 mt-2">
+      Son Gold insert: {{ p.latest_gold_at or "—" }}
+    </p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ========== Model registry ========== -->
+<div class="card mb-3">
+  <div class="card-header bg-light fw-semibold">MLflow Registry</div>
+  <div class="card-body">
+    {% set models = overview.get("models", []) %}
+    {% if models is mapping and models.get("error") %}
+      <div class="text-danger small">Hata: {{ models.error }}</div>
+    {% elif models %}
+    <div class="table-responsive">
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Model</th><th>Versiyon</th><th>Stage</th><th>Run</th><th>Created</th></tr></thead>
+        <tbody>
+          {% for m in models %}
+          <tr>
+            <td><code>{{ m.name }}</code></td>
+            <td>{% if m.version %}v{{ m.version }}{% else %}<span class="text-muted">{{ m.error or "—" }}</span>{% endif %}</td>
+            <td>
+              {% if m.stage == 'Production' %}<span class="badge bg-success">{{ m.stage }}</span>
+              {% elif m.stage == 'Staging' %}<span class="badge bg-warning text-dark">{{ m.stage }}</span>
+              {% elif m.stage == 'Archived' %}<span class="badge bg-secondary">{{ m.stage }}</span>
+              {% else %}{{ m.stage or "—" }}{% endif %}
+            </td>
+            <td><code class="small">{{ (m.run_id or "")[:8] }}</code></td>
+            <td class="small text-muted">{{ m.created or "—" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="text-muted small">Kayıtlı model yok.</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ========== Recent DAG runs ========== -->
+<div class="card mb-3">
+  <div class="card-header bg-light fw-semibold">Son DAG Çalışmaları (x5)</div>
+  <div class="card-body">
+    {% set dags = overview.get("dags", {}) %}
+    {% if dags.get("error") %}
+      <div class="text-danger small">Hata: {{ dags.error }}</div>
+    {% else %}
+    {% for dag_id, runs in dags.items() %}
+    <h6 class="mt-3 mb-2"><code>{{ dag_id }}</code></h6>
+    <div class="table-responsive">
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Run</th><th>State</th><th>Tür</th><th>Start</th><th>End</th></tr></thead>
+        <tbody>
+          {% for r in runs %}
+          {% if r.get("error") %}
+          <tr><td colspan="5" class="text-danger small">{{ r.error }}</td></tr>
+          {% else %}
+          <tr>
+            <td class="small"><code>{{ r.run_id }}</code></td>
+            <td>
+              {% if r.state == 'success' %}<span class="badge bg-success">{{ r.state }}</span>
+              {% elif r.state == 'failed' %}<span class="badge bg-danger">{{ r.state }}</span>
+              {% elif r.state == 'running' %}<span class="badge bg-primary">{{ r.state }}</span>
+              {% else %}<span class="badge bg-secondary">{{ r.state or "—" }}</span>{% endif %}
+            </td>
+            <td>{{ r.run_type or "—" }}</td>
+            <td class="small">{{ r.start or "—" }}</td>
+            <td class="small">{{ r.end or "—" }}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+</div>
+
+<!-- ========== Latest drift decision ========== -->
+<div class="card mb-3">
+  <div class="card-header bg-light fw-semibold">Son Drift Kararı</div>
+  <div class="card-body">
+    {% set drift = overview.get("drift") %}
+    {% if drift is none %}
+      <div class="text-muted small">Henüz başarılı DAG 01 çalışması bulunamadı.</div>
+    {% elif drift.get("error") %}
+      <div class="text-danger small">Hata: {{ drift.error }}</div>
+    {% else %}
+    <p class="small text-muted mb-2">Kaynak: <code>{{ drift.run_id }}</code></p>
+    <pre class="small mb-0" style="white-space:pre-wrap;">{{ drift.summary|tojson(indent=2) }}</pre>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

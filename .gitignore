@@ -1,0 +1,74 @@
+# =============================================================================
+# Aviation Delay Predictor — Git Ignore
+# =============================================================================
+
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+# Templates with the .example suffix are safe to track — override the
+# broader `.env.*` pattern that may be in the user's global gitignore.
+!.env.example
+
+# Python build artefacts
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+notebooks/Untitled*.ipynb
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Office temporary lock files (~$Document.docx, ~$Workbook.xlsx)
+~$*
+
+# Project-specific — generated data (tracked dirs, ignored contents)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# PoC notebook intermediate parquet files (regenerate via notebooks)
+data/processed/poc/
+# DHMI discovery artefacts contain session tokens — regenerate via
+# scripts/discover_*.py when needed
+data/external/dhmi_discovery/
+# Kaggle dataset downloads (1.5GB raw CSV — pull via 00_kurulum.ipynb)
+data/external/kaggle/
+logs/*
+!logs/.gitkeep
+
+# Airflow runtime
+airflow.cfg
+airflow.db
+webserver_config.py
+standalone_admin_password.txt

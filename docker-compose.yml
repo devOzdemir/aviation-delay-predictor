@@ -1,0 +1,382 @@
+# =============================================================================
+# Aviation Delay Predictor — Docker Compose stack
+# =============================================================================
+# Defines all 12 services:
+#   postgres, minio, minio-init, mlflow,
+#   airflow-init, airflow-apiserver, airflow-scheduler,
+#   airflow-dag-processor, airflow-triggerer,
+#   api, ui, scraper (profile: scraper)
+#
+# Airflow 3 notes:
+#   - `webserver` is now `api-server`
+#   - `dag-processor` and `triggerer` are mandatory standalone processes
+#   - auth manager defaults to FAB (via apache-airflow-providers-fab)
+#
+# Usage:
+#   cp .env.example .env          # fill in all SECRET values first
+#   make up                       # starts everything except scraper
+#   make scrape d=YYYY-MM-DD      # runs scraper on-demand
+# =============================================================================
+
+name: ${COMPOSE_PROJECT_NAME:-adp}
+
+networks:
+  adp-network:
+    driver: bridge
+
+volumes:
+  adp-postgres-data:
+  adp-minio-data:
+  adp-mlflow-artifacts:   # declared per spec; unused — artifacts go to MinIO
+  adp-airflow-logs:
+
+# -----------------------------------------------------------------------------
+# Shared Airflow configuration (apiserver + scheduler + dag-processor + triggerer + init)
+# -----------------------------------------------------------------------------
+x-airflow-common: &airflow-common
+  build:
+    context: .
+    dockerfile: docker/airflow/Dockerfile
+  image: adp-airflow:latest
+  user: "${AIRFLOW_UID:-50000}:0"
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY}
+    AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW__API_AUTH__JWT_SECRET}
+    # Airflow 3: task workers (via TaskSDK supervisor) connect to the API
+    # server for workload management. Default is localhost; override to the
+    # service name so scheduler-spawned tasks in the LocalExecutor find it.
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/airflow_metadb
+    PYTHONPATH: /opt/airflow/src
+    DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+    DHMI_BASE_URL: ${DHMI_BASE_URL}
+    WEATHER_API_KEY: ${WEATHER_API_KEY:-}
+    # Needed by adp.monitoring.trigger.AirflowClient (force_retrain,
+    # drift-trigger) — auth against this same apiserver via REST.
+    AIRFLOW_API_URL: http://airflow-apiserver:8080
+    AIRFLOW_ADMIN_USER: ${AIRFLOW_ADMIN_USER}
+    AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD}
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./plugins:/opt/airflow/plugins
+    - ./src:/opt/airflow/src
+    - ./configs:/opt/airflow/configs
+    - ./scripts:/opt/airflow/scripts
+    - ./data:/opt/airflow/data
+    - adp-airflow-logs:/opt/airflow/logs
+  networks:
+    - adp-network
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL — central data store (app data + Airflow metadb)
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - adp-postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init_db.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - adp-network
+
+  # ---------------------------------------------------------------------------
+  # MinIO — S3-compatible artifact store
+  # ---------------------------------------------------------------------------
+  minio:
+    # Upstream stopped publishing images after maintenance mode (Dec 2025);
+    # 2025-09-07 is the last tag pushed to Docker Hub.
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - adp-minio-data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - adp-network
+
+  # ---------------------------------------------------------------------------
+  # MinIO bucket initialiser — one-shot job (creates mlflow-artifacts)
+  # ---------------------------------------------------------------------------
+  minio-init:
+    # mc has an independent release cadence from minio-server; latest mc tag as of April 2026
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_DEFAULT_BUCKET: ${MINIO_DEFAULT_BUCKET:-mlflow-artifacts}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mc alias set local http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"
+        mc mb --ignore-existing "local/$${MINIO_DEFAULT_BUCKET}"
+        echo "MinIO bucket '$${MINIO_DEFAULT_BUCKET}' ready."
+    restart: "no"
+    networks:
+      - adp-network
+
+  # ---------------------------------------------------------------------------
+  # MLflow — experiment tracking + model registry
+  # ---------------------------------------------------------------------------
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/mlflow/Dockerfile
+    image: adp-mlflow:latest
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      - --default-artifact-root
+      - s3://${MINIO_DEFAULT_BUCKET:-mlflow-artifacts}/
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+    ports:
+      - "${MLFLOW_PORT:-5000}:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - adp-network
+
+  # ---------------------------------------------------------------------------
+  # Airflow init — one-shot DB migrate + admin user
+  # ---------------------------------------------------------------------------
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        set -e
+        airflow db migrate
+        airflow users create \
+          --username "$${AIRFLOW_ADMIN_USER}" \
+          --password "$${AIRFLOW_ADMIN_PASSWORD}" \
+          --firstname Admin --lastname User --role Admin \
+          --email admin@adp.local || true
+    environment:
+      <<: *airflow-env
+      AIRFLOW_ADMIN_USER: ${AIRFLOW_ADMIN_USER}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD}
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ---------------------------------------------------------------------------
+  # Airflow api-server (renamed from webserver in 3.x)
+  # ---------------------------------------------------------------------------
+  airflow-apiserver:
+    <<: *airflow-common
+    command: api-server
+    ports:
+      - "${AIRFLOW_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  # ---------------------------------------------------------------------------
+  # Airflow scheduler
+  # ---------------------------------------------------------------------------
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  # ---------------------------------------------------------------------------
+  # Airflow dag-processor (new in 3.x — mandatory)
+  # ---------------------------------------------------------------------------
+  airflow-dag-processor:
+    <<: *airflow-common
+    command: dag-processor
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  # ---------------------------------------------------------------------------
+  # Airflow triggerer (runs deferrable operators)
+  # ---------------------------------------------------------------------------
+  airflow-triggerer:
+    <<: *airflow-common
+    command: triggerer
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+
+  # ---------------------------------------------------------------------------
+  # FastAPI — model-serving API
+  # ---------------------------------------------------------------------------
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    image: adp-api:latest
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      API_SECRET_KEY: ${API_SECRET_KEY}
+      ADMIN_RELOAD_TOKEN: ${ADMIN_RELOAD_TOKEN:-}
+      # /admin/overview calls Airflow REST — reuse the same creds the
+      # retrain-trigger path already uses.
+      AIRFLOW_API_URL: http://airflow-apiserver:8080
+      AIRFLOW_ADMIN_USER: ${AIRFLOW_ADMIN_USER}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD}
+      # Dual-track model registry names + stages (overridable per env)
+      POC_CLASSIFIER_NAME: adp-delay-classifier-poc
+      POC_REGRESSOR_NAME: adp-delay-regressor-poc
+      POC_STAGE: Staging
+      LIVE_CLASSIFIER_NAME: adp-delay-classifier
+      LIVE_REGRESSOR_NAME: adp-delay-regressor
+      LIVE_STAGE: Production
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./src:/app/src
+      - ./configs:/app/configs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - adp-network
+
+  # ---------------------------------------------------------------------------
+  # Flask UI
+  # ---------------------------------------------------------------------------
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui/Dockerfile
+    image: adp-ui:latest
+    environment:
+      API_BASE_URL: http://api:8000
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+    ports:
+      - "${UI_PORT:-5001}:5001"
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - adp-network
+
+  # ---------------------------------------------------------------------------
+  # pgweb — web-based PostgreSQL browser (local mode)
+  # Auto-connects to the `postgres` service; browse at localhost:${PGWEB_PORT}
+  # ---------------------------------------------------------------------------
+  pgweb:
+    image: sosedoff/pgweb:latest
+    restart: unless-stopped
+    environment:
+      PGWEB_DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+    command:
+      - --bind=0.0.0.0
+      - --listen=8081
+    ports:
+      - "${PGWEB_PORT:-8081}:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - adp-network
+
+  # ---------------------------------------------------------------------------
+  # DHMI scraper — runs on-demand via `make scrape` (profile: scraper)
+  # ---------------------------------------------------------------------------
+  scraper:
+    build:
+      context: .
+      dockerfile: docker/scraper/Dockerfile
+    image: adp-scraper:latest
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      WEATHER_API_KEY: ${WEATHER_API_KEY:-}
+      DHMI_BASE_URL: ${DHMI_BASE_URL}
+    volumes:
+      - ./src:/app/src
+      - ./configs:/app/configs
+      - ./data:/app/data
+      - ./scripts:/app/scripts
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - scraper
+    networks:
+      - adp-network

@@ -1,0 +1,52 @@
+# =============================================================================
+# ADP Application Configuration
+# =============================================================================
+# Tier 3 (application behaviour). Hot-reload friendly
+# — mounted into api/scraper/airflow via ./configs:/opt/*/configs.
+# =============================================================================
+
+api:
+  poc:
+    classifier_name: adp-delay-classifier-poc
+    regressor_name: adp-delay-regressor-poc
+    stage: Staging                         # Kaggle F1=0.26 < 0.65 promote threshold
+  live:
+    classifier_name: adp-delay-classifier
+    regressor_name: adp-delay-regressor
+    stage: Production                      # Phase E promotion will land here
+
+scraping:
+  dhmi_base_url: "https://www.dhmi.gov.tr/Sayfalar/TumUcuslar.aspx"
+  request_delay_min_seconds: 1.5
+  request_delay_max_seconds: 3.0
+  page_load_timeout_seconds: 15
+  max_retries: 3
+  retry_delay_seconds: 300
+
+weather:
+  provider: open-meteo
+  base_url: "https://api.open-meteo.com/v1/forecast"
+  request_sleep_seconds: 0.1
+  batch_size_per_run: 200
+
+medallion:
+  delay_threshold_minutes: 15
+  gold_feature_version: v1
+  bronze_retention_days: 90
+  timezone: Europe/Istanbul
+
+predictions:
+  store_input_features: true              # JSONB snapshot in model_predictions
+
+monitoring:
+  drift:
+    psi_threshold: 0.25                   # any-feature-above-threshold → retrain
+    live_window_days: 7                   # lookback for "live" distribution
+    min_train_rows: 50                    # skip drift when gold < this
+    min_live_predictions: 50              # skip drift when live predictions < this
+  retrain_trigger:
+    cooldown_minutes: 30                  # skip if DAG 02 fired within this window
+    dag_id: 02_adp_training_pipeline
+  performance:
+    backfill_window_days: 7               # how far back to fill ground truth
+    accuracy_window_days: 7               # how far back to compute live F1/RMSE

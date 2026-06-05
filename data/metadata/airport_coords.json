@@ -1,0 +1,326 @@
+{
+  "ADB": {
+    "latitude": 38.2924,
+    "longitude": 27.157,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "ASR": {
+    "latitude": 38.7703,
+    "longitude": 35.4954,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "AYT": {
+    "latitude": 36.8987,
+    "longitude": 30.8005,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "BJV": {
+    "latitude": 37.2506,
+    "longitude": 27.6643,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "D10": {
+    "latitude": 38.7719,
+    "longitude": 34.5344,
+    "source": "manual:Kapadokya (Nevşehir) — Open-Meteo couldn't resolve",
+    "timezone": "Europe/Istanbul"
+  },
+  "D11": {
+    "latitude": 39.9565,
+    "longitude": 41.1702,
+    "source": "open-meteo-geocoding:Erzurum Havalimanı / Erzurum",
+    "timezone": "Europe/Istanbul"
+  },
+  "D13": {
+    "latitude": 37.7644,
+    "longitude": 38.2763,
+    "source": "open-meteo-geocoding:Adıyaman",
+    "timezone": "Europe/Istanbul"
+  },
+  "D14": {
+    "latitude": 39.7147,
+    "longitude": 43.0401,
+    "source": "open-meteo-geocoding:Ağrı",
+    "timezone": "Europe/Istanbul"
+  },
+  "D15": {
+    "latitude": 40.6533,
+    "longitude": 35.8331,
+    "source": "open-meteo-geocoding:Amasya / Amasya İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D16": {
+    "latitude": 39.5546,
+    "longitude": 27.0138,
+    "source": "open-meteo-geocoding:Balıkesir Koca Seyit Havalimanı / Balıkesir",
+    "timezone": "Europe/Istanbul"
+  },
+  "D18": {
+    "latitude": 40.2553,
+    "longitude": 29.5625,
+    "source": "open-meteo-geocoding:Bursa Yenişehir Airport / Bursa",
+    "timezone": "Europe/Istanbul"
+  },
+  "D19": {
+    "latitude": 40.1377,
+    "longitude": 26.4268,
+    "source": "open-meteo-geocoding:Çanakkale Havalimanı / Çanakkale",
+    "timezone": "Europe/Istanbul"
+  },
+  "D20": {
+    "latitude": 37.7856,
+    "longitude": 29.7013,
+    "source": "open-meteo-geocoding:Denizli Çardak Havalimanı / Denizli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D21": {
+    "latitude": 37.8939,
+    "longitude": 40.201,
+    "source": "open-meteo-geocoding:Diyarbakır Havalimanı / Diyarbakır",
+    "timezone": "Europe/Istanbul"
+  },
+  "D22": {
+    "latitude": 38.6743,
+    "longitude": 39.2232,
+    "source": "open-meteo-geocoding:Elâzığ / Elazığ",
+    "timezone": "Europe/Istanbul"
+  },
+  "D23": {
+    "latitude": 39.7392,
+    "longitude": 39.4901,
+    "source": "open-meteo-geocoding:Erzincan",
+    "timezone": "Europe/Istanbul"
+  },
+  "D24": {
+    "latitude": 36.3626,
+    "longitude": 36.2822,
+    "source": "manual:Hatay — geocoder returned İzmir by mistake",
+    "timezone": "Europe/Istanbul"
+  },
+  "D25": {
+    "latitude": 37.5847,
+    "longitude": 36.9264,
+    "source": "open-meteo-geocoding:Kahramanmaraş",
+    "timezone": "Europe/Istanbul"
+  },
+  "D26": {
+    "latitude": 40.5804,
+    "longitude": 43.1036,
+    "source": "open-meteo-geocoding:Kars Havaalanı / Kars",
+    "timezone": "Europe/Istanbul"
+  },
+  "D28": {
+    "latitude": 37.979,
+    "longitude": 32.5619,
+    "source": "open-meteo-geocoding:Konya Havalimanı / Konya İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D29": {
+    "latitude": 38.3502,
+    "longitude": 38.3167,
+    "source": "open-meteo-geocoding:Malatya / Malatya İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D30": {
+    "latitude": 37.3131,
+    "longitude": 40.7436,
+    "source": "open-meteo-geocoding:Mardin",
+    "timezone": "Europe/Istanbul"
+  },
+  "D32": {
+    "latitude": 41.2798,
+    "longitude": 36.3361,
+    "source": "open-meteo-geocoding:Samsun / Samsun İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D33": {
+    "latitude": 37.9784,
+    "longitude": 41.8382,
+    "source": "open-meteo-geocoding:Siirt Havalimanı / Siirt",
+    "timezone": "Europe/Istanbul"
+  },
+  "D34": {
+    "latitude": 42.0209,
+    "longitude": 35.0806,
+    "source": "open-meteo-geocoding:Sinop Havalimanı / Sinop",
+    "timezone": "Europe/Istanbul"
+  },
+  "D35": {
+    "latitude": 39.8138,
+    "longitude": 36.9035,
+    "source": "open-meteo-geocoding:Sivas Nuri Demirağ Havalimanı / Sivas",
+    "timezone": "Europe/Istanbul"
+  },
+  "D36": {
+    "latitude": 37.4456,
+    "longitude": 38.9022,
+    "source": "open-meteo-geocoding:Şanlıurfa GAP Havalimanı / Şanlıurfa",
+    "timezone": "Europe/Istanbul"
+  },
+  "D37": {
+    "latitude": 40.9781,
+    "longitude": 27.511,
+    "source": "open-meteo-geocoding:Tekirdağ",
+    "timezone": "Europe/Istanbul"
+  },
+  "D38": {
+    "latitude": 40.3139,
+    "longitude": 36.5544,
+    "source": "open-meteo-geocoding:Tokat",
+    "timezone": "Europe/Istanbul"
+  },
+  "D40": {
+    "latitude": 38.4682,
+    "longitude": 43.3323,
+    "source": "open-meteo-geocoding:Van Ferit Melen Havalimanı / Van İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D42": {
+    "latitude": 36.2991,
+    "longitude": 32.3006,
+    "source": "manual:Gazipaşa-Alanya — geocoder was returning Antalya city (180 km off)",
+    "timezone": "Europe/Istanbul"
+  },
+  "D44": {
+    "latitude": 37.8874,
+    "longitude": 41.1322,
+    "source": "open-meteo-geocoding:Batman / Batman İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D45": {
+    "latitude": 40.7401,
+    "longitude": 30.0056,
+    "source": "open-meteo-geocoding:Köseköy / Kocaeli İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D46": {
+    "latitude": 39.9237,
+    "longitude": 44.045,
+    "source": "open-meteo-geocoding:Iğdır",
+    "timezone": "Europe/Istanbul"
+  },
+  "D47": {
+    "latitude": 38.8847,
+    "longitude": 40.4939,
+    "source": "open-meteo-geocoding:Bingöl",
+    "timezone": "Europe/Istanbul"
+  },
+  "D48": {
+    "latitude": 39.1104,
+    "longitude": 30.1321,
+    "source": "open-meteo-geocoding:Zafer Havalimanı / Kütahya",
+    "timezone": "Europe/Istanbul"
+  },
+  "D49": {
+    "latitude": 41.3781,
+    "longitude": 33.7753,
+    "source": "open-meteo-geocoding:Kastamonu / Kastamonu İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D50": {
+    "latitude": 37.3639,
+    "longitude": 42.0599,
+    "source": "open-meteo-geocoding:Şırnak Şerafettin Elçi Havalimanı / Mardin",
+    "timezone": "Europe/Istanbul"
+  },
+  "D54": {
+    "latitude": 40.9652,
+    "longitude": 38.081,
+    "source": "manual:Ordu-Giresun — Open-Meteo couldn't resolve",
+    "timezone": "Europe/Istanbul"
+  },
+  "D55": {
+    "latitude": 37.5744,
+    "longitude": 43.7408,
+    "source": "open-meteo-geocoding:Hakkâri",
+    "timezone": "Europe/Istanbul"
+  },
+  "D56": {
+    "latitude": 38.7316,
+    "longitude": 41.4848,
+    "source": "open-meteo-geocoding:Muş",
+    "timezone": "Europe/Istanbul"
+  },
+  "D67": {
+    "latitude": 41.4514,
+    "longitude": 31.7931,
+    "source": "open-meteo-geocoding:Zonguldak",
+    "timezone": "Europe/Istanbul"
+  },
+  "D68": {
+    "latitude": 36.9037,
+    "longitude": 35.3932,
+    "source": "manual:Çukurova (Adana) — geocoder returned Manisa by mistake",
+    "timezone": "Europe/Istanbul"
+  },
+  "D9": {
+    "latitude": 37.8581,
+    "longitude": 30.3702,
+    "source": "open-meteo-geocoding:Suleyman Demirel / Isparta İli",
+    "timezone": "Europe/Istanbul"
+  },
+  "D995": {
+    "latitude": 39.6492,
+    "longitude": 27.8861,
+    "source": "open-meteo-geocoding:Balıkesir",
+    "timezone": "Europe/Istanbul"
+  },
+  "D996": {
+    "latitude": 40.1555,
+    "longitude": 26.4127,
+    "source": "open-meteo-geocoding:Çanakkale",
+    "timezone": "Europe/Istanbul"
+  },
+  "D997": {
+    "latitude": 38.6735,
+    "longitude": 29.4058,
+    "source": "open-meteo-geocoding:Uşak",
+    "timezone": "Europe/Istanbul"
+  },
+  "D998": {
+    "latitude": 40.8274,
+    "longitude": 40.9943,
+    "source": "manual:Rize-Artvin — Open-Meteo couldn't resolve",
+    "timezone": "Europe/Istanbul"
+  },
+  "DLM": {
+    "latitude": 36.7131,
+    "longitude": 28.7925,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "ESB": {
+    "latitude": 40.1281,
+    "longitude": 32.9951,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "GZT": {
+    "latitude": 36.9473,
+    "longitude": 37.4787,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "IST": {
+    "latitude": 41.2608,
+    "longitude": 28.7418,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "SAW": {
+    "latitude": 40.8986,
+    "longitude": 29.3092,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  },
+  "TZX": {
+    "latitude": 40.9951,
+    "longitude": 39.7897,
+    "source": "airports.json",
+    "timezone": "Europe/Istanbul"
+  }
+}
